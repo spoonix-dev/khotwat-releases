@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<title>خطوات — Khotwat | رفيقك اليومي للصلوات والأذكار</title>
+<meta name="description" content="خطوات (Khotwat) — تطبيق إسلامي هادئ بتصميم Liquid Glass OLED لمتابعة الصلوات الخمس والسنن الرواتب والأذكار والتسبيح والإحصاءات الدقيقة. مجاني، بدون إعلانات، 100% محلي على جهازك." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="خطوات — Khotwat v2.1" />
+<meta property="og:description" content="رفيقك اليومي للصلوات والأذكار بتصميم Liquid Glass OLED واقعي، 8 لغات كاملة، وخصوصية مطلقة على جهازك." />
+<meta property="og:url" content="https://spoonix-dev.github.io/khotwat-releases/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="خطوات — Khotwat v2.1" />
+<meta name="twitter:description" content="تحميل الإصدار الرسمي v2.1 (Android APK) — مجاني، بدون إعلانات، 100% محلي." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #000000;
+    --ink: #FFFFFF;
+    --muted: #9CB0BC;
+    --muted-2: #6D828F;
+    --emerald: #0F4C54;
+    --emerald-lit: #4FD1C5;
+    --sapphire: #1B498A;
+    --rose: #F39EA3;
+    --gold: #E7C983;
+    --gold-deep: #CCA15A;
+    --glass-bg: linear-gradient(155deg, rgba(32, 46, 54, 0.56) 0%, rgba(12, 16, 20, 0.78) 100%);
+    --glass-rim: linear-gradient(145deg, rgba(235, 246, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.03) 72%, rgba(185, 215, 232, 0.20) 100%);
+    --radius-lg: 28px;
+    --radius-md: 22px;
+    --radius-pill: 999px;
+    --font-ar: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-lat: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ar);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[dir="ltr"] body { font-family: var(--font-lat); }
+  html[dir="rtl"] * { letter-spacing: 0 !important; }
+  .tabular { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+  /* Ambient OLED atmosphere */
+  .atmo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(88px);
+    will-change: transform, opacity;
+    animation: breathe 11s ease-in-out infinite alternate;
+  }
+  .orb-1 {
+    width: min(760px, 110vw); height: min(760px, 110vw);
+    top: -280px; left: 50%; transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(15, 76, 84, 0.68) 0%, rgba(15, 76, 84, 0) 70%);
+  }
+  .orb-2 {
+    width: 520px; height: 520px;
+    top: 42vh; right: -140px;
+    background: radial-gradient(circle, rgba(27, 73, 138, 0.34) 0%, rgba(27, 73, 138, 0) 70%);
+    animation-delay: -4s;
+  }
+  .orb-3 {
+    width: 420px; height: 420px;
+    bottom: -120px; left: -120px;
+    background: radial-gradient(circle, rgba(84, 59, 64, 0.28) 0%, rgba(84, 59, 64, 0) 72%);
+    animation-delay: -7s;
+  }
+  .grain {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @keyframes breathe {
+    from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    to { transform: translateX(-50%) scale(1.07); opacity: 0.68; }
+  }
+  .orb-2, .orb-3 { animation-name: breatheSide; }
+  @keyframes breatheSide {
+    from { transform: scale(1); opacity: 0.85; }
+    to { transform: scale(1.09); opacity: 0.55; }
+  }
+
+  /* Optical Liquid Glass card primitive */
+  .glass {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      0 24px 60px -20px rgba(0, 0, 0, 0.82),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+  }
+  .glass::before {
+    content: "";
+    position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass::after {
+    content: "";
+    position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(360px circle at var(--mx, 28%) var(--my, 0%), rgba(255, 255, 255, 0.075), transparent 62%);
+    opacity: 0; transition: opacity 280ms ease;
+  }
+  .glass:hover::after { opacity: 1; }
+
+  .wrap {
+    position: relative; z-index: 2;
+    max-width: 1180px; margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  /* Fixed pill navbar */
+  .nav-shell {
+    position: fixed; top: 16px; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: center; padding: 0 16px;
+  }
+  .navbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 8px 10px 8px 14px;
+    width: 100%; max-width: 960px;
+    border-radius: var(--radius-pill);
+    background: rgba(14, 20, 24, 0.68);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 44px -16px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.16);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink); font-weight: 700; font-size: 16px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 500;
+    padding: 7px 13px; border-radius: var(--radius-pill);
+    transition: color 200ms, background 200ms;
+  }
+  .nav-links a:hover { color: var(--ink); background: rgba(255,255,255,0.08); }
+
+  /* Language dropdown */
+  .lang-wrap { position: relative; }
+  .lang-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 7px 13px; border-radius: var(--radius-pill); cursor: pointer;
+    transition: background 200ms, border-color 200ms;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.28); }
+  .lang-menu {
+    position: absolute; top: calc(100% + 10px); inset-inline-end: 0;
+    min-width: 196px; padding: 6px; border-radius: 18px;
+    background: rgba(12, 17, 21, 0.94);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 24px 50px -12px rgba(0,0,0,0.92);
+    display: none; flex-direction: column; gap: 2px;
+  }
+  .lang-menu.open { display: flex; }
+  .lang-opt {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; border: 0; background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 13.5px; font-weight: 500;
+    padding: 9px 12px; border-radius: 12px; cursor: pointer; text-align: start;
+    transition: background 160ms, color 160ms;
+  }
+  .lang-opt:hover { background: rgba(255,255,255,0.08); color: var(--ink); }
+  .lang-opt.active { background: rgba(79,209,197,0.16); color: #D7F2EE; font-weight: 700; }
+
+  /* Hero */
+  .hero {
+    padding: 126px 0 76px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 54px;
+  }
+  .badge-live {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 14px; border-radius: var(--radius-pill);
+    background: rgba(15, 76, 84, 0.34);
+    border: 1px solid rgba(127, 210, 199, 0.32);
+    font-size: 12.5px; font-weight: 600; color: #D7F2EE;
+    margin-bottom: 20px;
+  }
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #34D399;
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+    animation: dotPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.65; }
+  }
+
+  .hero-emblem {
+    width: 72px; height: 72px; margin-bottom: 18px;
+    filter: drop-shadow(0 12px 26px rgba(15, 76, 84, 0.55));
+  }
+  .emblem-step { opacity: 0; transform: translateY(8px); animation: stepIn 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .emblem-s1 { animation-delay: 80ms; }
+  .emblem-s2 { animation-delay: 240ms; }
+  .emblem-s3 { animation-delay: 400ms; }
+  .emblem-moon { opacity: 0; transform: translateY(-10px) scale(0.86); transform-origin: center; animation: moonIn 780ms 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes stepIn { to { opacity: 1; transform: translateY(0); } }
+  @keyframes moonIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  h1.hero-title {
+    font-size: clamp(2.15rem, 4.4vw, 3.55rem);
+    line-height: 1.2; font-weight: 700; margin-bottom: 16px;
+    background: linear-gradient(180deg, #FFFFFF 22%, #B8CCD8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: var(--muted); max-width: 540px; margin-bottom: 28px;
+  }
+
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #FFFFFF; color: #0B1419;
+    text-decoration: none; font-weight: 700; font-size: 15px;
+    padding: 14px 26px; border-radius: var(--radius-pill);
+    box-shadow: 0 0 28px rgba(255, 255, 255, 0.24), 0 12px 26px -10px rgba(0, 0, 0, 0.7);
+    transition: transform 180ms cubic-bezier(0.22,1,0.36,1), box-shadow 200ms;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 38px rgba(255,255,255,0.34), 0 16px 32px -12px rgba(0,0,0,0.85); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px;
+    padding: 13px 22px; border-radius: var(--radius-pill);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16);
+    transition: background 180ms, border-color 180ms;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.28); }
+
+  .sha-pill {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 6px 12px; border-radius: var(--radius-pill);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.11);
+    color: var(--muted); font-size: 12px; margin-bottom: 12px;
+    cursor: pointer; transition: border-color 180ms, color 180ms;
+  }
+  .sha-pill:hover { border-color: rgba(127,210,199,0.45); color: var(--ink); }
+  .sha-hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; color: #C7D9E4; }
+  .trust-line { font-size: 13px; color: var(--muted-2); }
+
+  /* Interactive OLED Phone Showcase */
+  .phone-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .phone-frame {
+    position: relative;
+    width: 312px; min-height: 604px;
+    border-radius: 46px; padding: 12px;
+    background: linear-gradient(150deg, #334049 0%, #101519 42%, #242E36 100%);
+    box-shadow:
+      0 42px 90px -24px rgba(0, 0, 0, 0.95),
+      0 0 60px -20px rgba(15, 76, 84, 0.55),
+      inset 0 1px 1px rgba(255,255,255,0.34);
+  }
+  .phone-screen {
+    position: relative; width: 100%; min-height: 580px;
+    border-radius: 36px; background: #000000;
+    padding: 18px 14px 80px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .phone-mist {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(240px circle at 55% 2%, rgba(15, 76, 84, 0.65), transparent 72%);
+    transition: background 420ms ease;
+  }
+  .phone-screen[data-view="excuse"] .phone-mist {
+    background: radial-gradient(240px circle at 50% 0%, rgba(19, 41, 75, 0.72), transparent 72%);
+  }
+  .phone-notch {
+    width: 78px; height: 20px; border-radius: 999px;
+    background: #0B0D10; margin: 0 auto 14px; position: relative; z-index: 2;
+  }
+  .pview { display: none; position: relative; z-index: 2; flex-direction: column; gap: 11px; animation: fadeView 320ms cubic-bezier(0.22,1,0.36,1); }
+  .pview.active { display: flex; }
+  @keyframes fadeView { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  .p-head { display: flex; justify-content: space-between; align-items: center; }
+  .p-title { font-size: 20px; font-weight: 700; }
+  .p-sub { font-size: 10.5px; color: #9FB0BA; }
+  .p-streak {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(36, 44, 50, 0.78); border: 1px solid rgba(255,255,255,0.16);
+  }
+  .p-card {
+    border-radius: 20px; padding: 12px;
+    background: linear-gradient(180deg, rgba(32, 46, 54, 0.72), rgba(14, 18, 22, 0.90));
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .p-bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,0.14); margin-top: 7px; overflow: hidden; }
+  .p-bar i { display: block; width: 50%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6B7AE8, #A8C8FF); }
+  .p-hero-card {
+    border-radius: 22px; padding: 12px;
+    background: linear-gradient(180deg, rgba(15, 76, 84, 0.58), rgba(10, 14, 18, 0.94));
+    border: 1px solid rgba(200, 232, 236, 0.28);
+  }
+  .p-art {
+    height: 126px; border-radius: 15px;
+    background: radial-gradient(circle at 50% 48%, rgba(231, 201, 131, 0.34) 0%, rgba(15, 76, 84, 0.92) 48%, #07191C 100%);
+    display: grid; place-items: center; margin-bottom: 10px;
+    border: 1px solid rgba(231, 201, 131, 0.24);
+  }
+  .p-chips { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 5px; margin-top: 9px; }
+  .p-chip {
+    text-align: center; font-size: 9px; font-weight: 700; padding: 7px 3px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); color: #E8F1F5; border: 1px solid rgba(255,255,255,0.18);
+  }
+  .p-chip.white { background: #FFFFFF; color: #0B1419; border-color: #FFFFFF; }
+  .p-mini-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .p-mini {
+    border-radius: 14px; padding: 8px 4px; text-align: center; font-size: 9.5px; font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.12); background: #141B23;
+  }
+  .p-mini.done { background: linear-gradient(180deg, #1B304D, #0E1520); border-color: rgba(52,199,89,0.5); }
+
+  /* Heart animation inside phone Excuse preview */
+  .excuse-card {
+    border-radius: 24px; padding: 20px 14px; text-align: center;
+    background: linear-gradient(180deg, rgba(84, 59, 64, 0.78), rgba(28, 24, 32, 0.92));
+    border: 1px solid rgba(246, 213, 212, 0.42);
+  }
+  .heart-stage { position: relative; width: 118px; height: 102px; margin: 0 auto 8px; display: grid; place-items: center; }
+  .h-ring {
+    position: absolute; border-radius: 50%; border: 1.4px solid rgba(243, 158, 163, 0.62);
+    width: 46px; height: 46px;
+    animation: ringOut 3.2s ease-out infinite;
+  }
+  .h-ring:nth-child(2) { animation-delay: 1.06s; }
+  .h-ring:nth-child(3) { animation-delay: 2.12s; }
+  @keyframes ringOut {
+    0% { transform: scale(0.9); opacity: 0.72; }
+    100% { transform: scale(2.35); opacity: 0; }
+  }
+  .h-svg { width: 52px; height: 52px; animation: beat 2.6s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(243,158,163,0.75)); }
+  @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+
+  /* Mini heatmap */
+  .p-heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+  .p-heat i { aspect-ratio: 1; border-radius: 4px; background: #1E2226; display: block; }
+  .p-heat i.l1 { background: #1A365D; }
+  .p-heat i.l2 { background: #1F5B88; }
+  .p-heat i.l3 { background: #1D6E6B; }
+  .p-heat i.l4 { background: #E7C983; }
+
+  /* Mini lang list */
+  .p-lang {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 11px; border-radius: 13px; font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+  }
+  .p-lang.on { background: rgba(15,76,84,0.52); border-color: rgba(127,210,199,0.5); }
+
+  /* Phone floating dock matching NavDockGlassSpec */
+  .p-dock-row {
+    position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 3;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .p-dock {
+    flex: 1; height: 48px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(42, 52, 58, 0.72), rgba(14, 18, 22, 0.88));
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(18px);
+    display: flex; align-items: center; justify-content: space-around; padding: 0 8px;
+    font-size: 8.5px; color: #D9E5EC;
+  }
+  .p-dock span.act { background: rgba(255,255,255,0.14); padding: 6px 10px; border-radius: 999px; color: #FFF; font-weight: 700; }
+  .p-stats-btn {
+    position: relative; width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(180deg, rgba(42, 52, 58, 0.72), rgba(14, 18, 22, 0.88));
+    border: 1px solid rgba(255,255,255,0.22);
+    display: grid; place-items: center; color: #FFF; font-size: 9px; font-weight: 700;
+  }
+  .p-badge {
+    position: absolute; top: -3px; inset-inline-start: -3px;
+    background: #2B353E; border: 1px solid rgba(255,255,255,0.4);
+    color: #FFF; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 999px;
+  }
+
+  /* Preview tab pills */
+  .preview-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+  .ptab {
+    border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+    color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    transition: all 180ms ease;
+  }
+  .ptab:hover { color: var(--ink); border-color: rgba(255,255,255,0.28); }
+  .ptab.active { background: #FFFFFF; color: #0B1419; border-color: #FFFFFF; }
+
+  /* Sections */
+  section { padding: 66px 0; }
+  .sec-head { text-align: center; max-width: 650px; margin: 0 auto 40px; }
+  .sec-title { font-size: clamp(1.7rem, 3vw, 2.45rem); font-weight: 700; margin-bottom: 10px; }
+  .sec-sub { color: var(--muted); font-size: 15.5px; }
+
+  /* Asymmetric Bento Grid */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .bcard { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .span-8 { grid-column: span 8; }
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+  .bicon {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: rgba(15, 76, 84, 0.36); border: 1px solid rgba(127, 210, 199, 0.28);
+    display: grid; place-items: center; color: #BFF2EB;
+  }
+  .bicon.rose { background: rgba(84, 59, 64, 0.42); border-color: rgba(243, 158, 163, 0.34); color: #F9C6C9; }
+  .bicon.gold { background: rgba(94, 65, 26, 0.36); border-color: rgba(231, 201, 131, 0.32); color: #F2D89C; }
+  .bcard h3 { font-size: 19px; font-weight: 700; }
+  .bcard p { color: var(--muted); font-size: 14.5px; }
+
+  /* Timeline / Changelog */
+  .timeline { display: flex; flex-direction: column; gap: 16px; max-width: 820px; margin: 0 auto; }
+  .tcard { padding: 24px 26px; }
+  .t-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .t-ver { font-size: 20px; font-weight: 700; }
+  .t-date { font-size: 13px; color: var(--muted); }
+  .t-notes { color: #CBD8E0; font-size: 14.5px; margin-bottom: 16px; }
+
+  /* 3-Step Install */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .scard { padding: 26px; }
+  .snum { font-size: 32px; font-weight: 700; color: rgba(127,210,199,0.88); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+  .scard h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .scard p { color: var(--muted); font-size: 14px; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.09);
+    padding: 36px 0 48px; margin-top: 32px;
+  }
+  .foot-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    color: var(--muted); font-size: 13.5px;
+  }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a { color: var(--muted); text-decoration: none; }
+  .foot-links a:hover { color: var(--ink); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(15, 76, 84, 0.92); color: #FFF;
+    border: 1px solid rgba(127, 210, 199, 0.45);
+    padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    opacity: 0; pointer-events: none; z-index: 99;
+    transition: opacity 220ms, transform 220ms;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 620ms cubic-bezier(0.22,1,0.36,1), transform 620ms cubic-bezier(0.22,1,0.36,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 108px; gap: 40px; }
+    .hero-emblem { margin-inline: auto; }
+    .hero-sub { margin-inline: auto; }
+    .cta-row { justify-content: center; }
+    .nav-links { display: none; }
+    .span-8, .span-4, .span-6 { grid-column: span 12; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb, .pulse-dot, .emblem-step, .emblem-moon, .h-ring, .h-svg { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="atmo" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="nav-shell">
+  <nav class="navbar" aria-label="Primary">
+    <a class="brand" href="#top">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none" style="direction:ltr">
+        <defs>
+          <linearGradient id="ng1" x1="6" y1="0" x2="58" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#7D9AC2"/><stop offset="1" stop-color="#F5F8FC"/></linearGradient>
+          <linearGradient id="ng2" x1="16" y1="0" x2="58" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#B1C2D8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+          <linearGradient id="ng3" x1="26" y1="0" x2="58" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#E1E8F2"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+          <linearGradient id="ngm" x1="34" y1="6" x2="54" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#E7C983"/><stop offset="1" stop-color="#CCA15A"/></linearGradient>
+        </defs>
+        <rect x="6" y="47" width="52" height="9" rx="4.5" fill="url(#ng1)"/>
+        <rect x="16" y="34" width="42" height="9" rx="4.5" fill="url(#ng2)"/>
+        <rect x="26" y="21" width="32" height="9" rx="4.5" fill="url(#ng3)"/>
+        <path d="M44 4.5a9.5 9.5 0 1 0 8.5 13.7A7.6 7.6 0 1 1 44 4.5Z" fill="url(#ngm)"/>
+      </svg>
+      <span data-i18n="brand">خطوات</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features" data-i18n="navFeatures">المميزات</a>
+      <a href="#preview" data-i18n="navPreview">معاينة</a>
+      <a href="#install" data-i18n="navInstall">التثبيت</a>
+      <a href="#releases" data-i18n="navReleases">الإصدارات</a>
+    </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span id="langLabel">العربية</span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="listbox"></div>
+    </div>
+  </nav>
+</div>
+
+<main class="wrap" id="top">
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="badge-live">
+        <span class="pulse-dot"></span>
+        <span id="liveBadge">الإصدار v2.1 • Android APK</span>
+      </div>
+
+      <svg class="hero-emblem" viewBox="0 0 120 120" fill="none" style="direction:ltr" aria-hidden="true">
+        <defs>
+          <linearGradient id="hs1" x1="12" y1="0" x2="108" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#7D9AC2"/><stop offset="1" stop-color="#F5F8FC"/></linearGradient>
+          <linearGradient id="hs2" x1="30" y1="0" x2="108" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#B1C2D8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+          <linearGradient id="hs3" x1="48" y1="0" x2="108" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#E1E8F2"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+          <linearGradient id="hmg" x1="62" y1="10" x2="98" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#E7C983"/><stop offset="1" stop-color="#CCA15A"/></linearGradient>
+        </defs>
+        <rect class="emblem-step emblem-s1" x="12" y="88" width="96" height="17" rx="8.5" fill="url(#hs1)"/>
+        <rect class="emblem-step emblem-s2" x="30" y="64" width="78" height="17" rx="8.5" fill="url(#hs2)"/>
+        <rect class="emblem-step emblem-s3" x="48" y="40" width="60" height="17" rx="8.5" fill="url(#hs3)"/>
+        <path class="emblem-moon" d="M80 9a18 18 0 1 0 16.4 25.4A14.2 14.2 0 1 1 80 9Z" fill="url(#hmg)"/>
+      </svg>
+
+      <h1 class="hero-title" data-i18n="heroTitle">خطواتك اليومية في طاعة الله</h1>
+      <p class="hero-sub" data-i18n="heroSub">تجربة هادئة بتصميم Liquid Glass OLED لمتابعة الصلوات الخمس والسنن الرواتب والأذكار والتسبيح بخصوصية مطلقة على جهازك فقط.</p>
+
+      <div class="cta-row">
+        <a class="btn-primary" id="heroDownloadBtn" href="https://github.com/spoonix-dev/khotwat-releases/releases/download/v2.1/khotwat-v2.1.apk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5"/><path d="M4 19h16"/></svg>
+          <span id="heroDownloadLabel">تحميل v2.1 (APK)</span>
+        </a>
+        <a class="btn-secondary" href="#features" data-i18n="heroSecondary">استعراض المميزات</a>
+      </div>
+
+      <div>
+        <button class="sha-pill" id="shaBtn" type="button" title="Copy SHA-256">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.4 9.7 8 10 4.6-.3 8-5 8-10V6l-8-4Z"/></svg>
+          <span>SHA-256</span>
+          <span class="sha-hex" id="shaShort">360580b1…09dca2</span>
+        </button>
+      </div>
+      <p class="trust-line" data-i18n="trustLine">مجاني تماماً • بدون إعلانات • 100% محلي على جهازك</p>
+    </div>
+
+    <!-- Interactive OLED Phone Showcase -->
+    <div class="phone-stage" id="preview">
+      <div class="phone-frame">
+        <div class="phone-screen" id="phoneScreen" data-view="today">
+          <div class="phone-mist"></div>
+          <div class="phone-notch"></div>
+
+          <!-- 1: Today -->
+          <div class="pview active" data-panel="today">
+            <div class="p-head">
+              <div><div class="p-title" data-i18n="pToday">اليوم</div><div class="p-sub">14 رجب 1448 هـ</div></div>
+              <div class="p-streak">🔥 <span class="tabular">14</span></div>
+            </div>
+            <div class="p-card">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700">
+                <span data-i18n="pRawatib">السنن الرواتب</span><span class="tabular" style="color:#9FB0BA">6/12</span>
+              </div>
+              <div class="p-bar"><i></i></div>
+            </div>
+            <div class="p-hero-card">
+              <div class="p-art">
+                <svg width="58" height="58" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="14" stroke="#E7C983" stroke-width="1.6"/><circle cx="32" cy="32" r="22" stroke="#E7C983" stroke-opacity="0.45" stroke-dasharray="3 4"/><path d="M32 6v6M32 52v6M6 32h6M52 32h6" stroke="#E7C983" stroke-linecap="round"/></svg>
+              </div>
+              <div style="font-size:15px;font-weight:700" data-i18n="pDhuhr">صلاة الظهر</div>
+              <div style="font-size:10px;color:#B5C6D0" data-i18n="pRemaining">حان وقت الفريضة • متبقي 1:25</div>
+              <div class="p-chips">
+                <div class="p-chip white" data-i18n="pLog">سجّل</div>
+                <div class="p-chip" data-i18n="pJamaah">جماعة</div>
+                <div class="p-chip" data-i18n="pSolo">منفردة</div>
+                <div class="p-chip" data-i18n="pLate">متأخر</div>
+              </div>
+            </div>
+            <div class="p-mini-row">
+              <div class="p-mini done">الفجر ✓</div>
+              <div class="p-mini">العصر</div>
+              <div class="p-mini">المغرب</div>
+              <div class="p-mini">العشاء</div>
+            </div>
+          </div>
+
+          <!-- 2: Stats -->
+          <div class="pview" data-panel="stats">
+            <div class="p-head">
+              <div><div class="p-title" data-i18n="pStats">الإحصاء</div><div class="p-sub" data-i18n="pStatsSub">مسيرتك ودوامك</div></div>
+              <div class="p-streak">🔥 <span class="tabular">14</span></div>
+            </div>
+            <div class="p-card" style="text-align:center">
+              <svg width="160" height="86" viewBox="0 0 160 86" style="margin:0 auto">
+                <defs><linearGradient id="arcG" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3B82F6"/><stop offset="0.55" stop-color="#2DD4BF"/><stop offset="1" stop-color="#E7C983"/></linearGradient></defs>
+                <path d="M18 76 A62 62 0 0 1 142 76" stroke="rgba(255,255,255,0.12)" stroke-width="11" stroke-linecap="round" fill="none"/>
+                <path d="M18 76 A62 62 0 0 1 134 52" stroke="url(#arcG)" stroke-width="11" stroke-linecap="round" fill="none"/>
+                <text x="80" y="62" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700">92%</text>
+                <text x="80" y="80" text-anchor="middle" fill="#9CB0BC" font-size="9">28 / 30</text>
+              </svg>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="p-card"><div class="p-sub" data-i18n="pCompleted">المكتملة</div><div style="font-size:18px;font-weight:700" class="tabular">148</div></div>
+              <div class="p-card"><div class="p-sub" data-i18n="pSunan">السنن</div><div style="font-size:18px;font-weight:700" class="tabular">42</div></div>
+            </div>
+            <div class="p-card">
+              <div style="font-size:11px;font-weight:700" data-i18n="pHeatmap">شبكة الاتساق (35 يوماً)</div>
+              <div class="p-heat">
+                <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>
+                <i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l3"></i>
+                <i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i>
+                <i class="l4"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l4"></i><i class="l4"></i><i class="l4"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3: Excuse -->
+          <div class="pview" data-panel="excuse">
+            <div class="p-head">
+              <div><div class="p-title" data-i18n="pToday">اليوم</div><div class="p-sub">16 رجب 1448 هـ</div></div>
+              <div class="p-streak">📅</div>
+            </div>
+            <div class="excuse-card">
+              <div class="heart-stage">
+                <div class="h-ring"></div><div class="h-ring"></div><div class="h-ring"></div>
+                <svg class="h-svg" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 52C14 39 10 26 17 18c5-5 12-4 15 2 3-6 10-7 15-2 7 8 3 21-15 34Z" fill="rgba(243,158,163,0.22)" stroke="#FFD8D6" stroke-width="2.6" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div style="font-size:17px;font-weight:700;margin-bottom:6px" data-i18n="pExcuseTitle">أيام عذرٍ وأجر</div>
+              <div style="font-size:11px;color:#EADFE1;line-height:1.65" data-i18n="pExcuseBody">سلامٌ لقلبكِ في أيام تعبكِ.. تتابعكِ محفوظ، وأبواب الذكر والدعاء مفتوحة لكِ دائماً.</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="p-card"><div style="font-size:12px;font-weight:700" data-i18n="pAzkar">الأذكار اليومية</div><div class="p-sub" data-i18n="pAzkarSub">سكينة وطمأنينة</div></div>
+              <div class="p-card"><div style="font-size:12px;font-weight:700" data-i18n="pTasbih">التسبيح</div><div class="p-sub" data-i18n="pTasbihSub">عداد الذكر</div></div>
+            </div>
+          </div>
+
+          <!-- 4: 8 Languages -->
+          <div class="pview" data-panel="langs">
+            <div class="p-head"><div class="p-title" data-i18n="pLangTitle">8 لغات كاملة</div></div>
+            <div class="p-lang on"><span>العربية</span><span>RTL</span></div>
+            <div class="p-lang"><span>English</span><span>LTR</span></div>
+            <div class="p-lang"><span>کوردی (بادینی)</span><span>RTL</span></div>
+            <div class="p-lang"><span>فارسی</span><span>RTL</span></div>
+            <div class="p-lang"><span>Deutsch</span><span>LTR</span></div>
+            <div class="p-lang"><span>Svenska</span><span>LTR</span></div>
+            <div class="p-lang"><span>Русский</span><span>LTR</span></div>
+            <div class="p-lang"><span>Français</span><span>LTR</span></div>
+          </div>
+
+          <!-- Floating dock matching NavDockGlassSpec -->
+          <div class="p-dock-row">
+            <div class="p-dock">
+              <span class="act" data-i18n="pToday">اليوم</span>
+              <span data-i18n="pSections">الأقسام</span>
+              <span data-i18n="pAzkarShort">الأذكار</span>
+              <span data-i18n="pSettings">الإعدادات</span>
+            </div>
+            <div class="p-stats-btn">
+              <span class="p-badge tabular">1</span>
+              <span>📊</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-tabs" role="tablist">
+        <button class="ptab active" type="button" data-tab="today" data-i18n="tabToday">اليوم</button>
+        <button class="ptab" type="button" data-tab="stats" data-i18n="tabStats">الإحصاء</button>
+        <button class="ptab" type="button" data-tab="excuse" data-i18n="tabExcuse">أيام عذرٍ وأجر</button>
+        <button class="ptab" type="button" data-tab="langs" data-i18n="tabLangs">8 لغات</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BENTO FEATURES -->
+  <section id="features">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" data-i18n="featTitle">مميزات الإصدار v2.1</h2>
+      <p class="sec-sub" data-i18n="featSub">مصمم بهدوء ودقة ليليق بعبادتك اليومية على شاشات OLED الحديثة.</p>
+    </div>
+    <div class="bento">
+      <article class="glass bcard span-8 reveal">
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 10h18M10 3v18"/></svg></div>
+        <h3 data-i18n="f1Title">تصميم Liquid Glass OLED واقعي</h3>
+        <p data-i18n="f1Body">طبقات Crystal / Frost / Surface متوازنة على خلفية OLED #000000، مع تطابق تام بين زجاج الشريط العائم وزر الإحصاء، ودعم وضع توفير البطارية وتقليل الحركة والوضع الفاتح.</p>
+      </article>
+      <article class="glass bcard span-4 reveal">
+        <div class="bicon gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3 data-i18n="f2Title">الصلوات الخمس والسنن الرواتب</h3>
+        <p data-i18n="f2Body">تسجيل فوري للصلوات (جماعة / منفردة / متأخر) مع شريط متابعة السنن الرواتب اليومية.</p>
+      </article>
+      <article class="glass bcard span-6 reveal">
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19v-3"/></svg></div>
+        <h3 data-i18n="f3Title">إحصاءات دقيقة و10 أوسمة متجهة</h3>
+        <p data-i18n="f3Body">قوس التزام أسبوعي، شبكة اتساق لـ 35 يوماً، و10 أوسمة مرسومة برمجياً مع شارة تنبيه الإنجازات الجديدة.</p>
+      </article>
+      <article class="glass bcard span-6 reveal">
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3 data-i18n="f4Title">8 لغات كاملة بترجمة أصيلة</h3>
+        <p data-i18n="f4Body">العربية، English، کوردی (بادینی)، فارسی، Deutsch، Svenska، Русский، وFrançais مع بقاء النصوص الدينية بالعربية.</p>
+      </article>
+      <article class="glass bcard span-6 reveal">
+        <div class="bicon rose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></div>
+        <h3 data-i18n="f5Title">وضع «أيام عذرٍ وأجر» (للنساء فقط)</h3>
+        <p data-i18n="f5Body">يحفظ صلواتكِ السابقة، يستثني أيام العذر دون كسر السلسلة، شاشة قلب متوهّج هادئ، ونافذة «أهلاً بعودتكِ» لاختيار صلوات اليوم.</p>
+      </article>
+      <article class="glass bcard span-6 reveal">
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0-5-5m5 5 5-5"/><path d="M4 19h16"/></svg></div>
+        <h3 data-i18n="f6Title">تحديثات إجبارية سلسة من الداخل</h3>
+        <p data-i18n="f6Body">تحميل مباشر داخل التطبيق مع فحص أمني SHA-256 وتثبيت آمن دون فقدان أي سجل أو إعداد.</p>
+      </article>
+      <article class="glass bcard span-6 reveal">
+        <div class="bicon gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 1 1-9-9Z"/></svg></div>
+        <h3 data-i18n="f7Title">الأذكار اليومية والتسبيح</h3>
+        <p data-i18n="f7Body">أذكار مرتبة وقارئ هادئ مع عداد تسبيح متواصل وحفظ تلقائي في قاعدة البيانات المحلية.</p>
+      </article>
+      <article class="glass bcard span-6 reveal">
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.4 9.7 8 10 4.6-.3 8-5 8-10V6l-8-4Z"/></svg></div>
+        <h3 data-i18n="f8Title">خصوصية مطلقة 100%</h3>
+        <p data-i18n="f8Body">بدون حسابات، بدون خوادم، بدون إعلانات أو تتبع — جميع بياناتك محفوظة على جهازك فقط.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHANGELOG -->
+  <section id="releases">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" data-i18n="relTitle">سجل الإصدارات</h2>
+      <p class="sec-sub" data-i18n="relSub">كل إصدار موقّع رقمياً ومرفق ببصمة SHA-256 للتحقق.</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" data-i18n="instTitle">كيف تثبت التطبيق؟</h2>
+      <p class="sec-sub" data-i18n="instSub">ثلاث خطوات بسيطة لتثبيت خطوات على هاتف Android.</p>
+    </div>
+    <div class="steps">
+      <div class="glass scard reveal">
+        <div class="snum">01</div>
+        <h3 data-i18n="s1Title">حمّل ملف APK</h3>
+        <p data-i18n="s1Body">اضغط زر تحميل v2.1 أعلى الصفحة لتنزيل النسخة الموقّعة الرسمية.</p>
+      </div>
+      <div class="glass scard reveal">
+        <div class="snum">02</div>
+        <h3 data-i18n="s2Title">اسمح بالتثبيت</h3>
+        <p data-i18n="s2Body">افتح الملف وفعّل إذن «السماح بالتثبيت من هذا المصدر» مرة واحدة فقط.</p>
+      </div>
+      <div class="glass scard reveal">
+        <div class="snum">03</div>
+        <h3 data-i18n="s3Title">ابدأ بهدوء</h3>
+        <p data-i18n="s3Body">افتح خطوات، اختر لغتك، وستصلك التحديثات المستقبلية تلقائياً من داخل التطبيق.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-row">
+    <div><strong data-i18n="brand">خطوات</strong> — © 2026 Khotwat · <span data-i18n="footPriv">البيانات محلية بالكامل</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/spoonix-dev" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/spoonix-dev/khotwat-releases/releases" target="_blank" rel="noopener" data-i18n="footRel">الإصدارات</a>
+      <a href="./version.json" target="_blank" rel="noopener">version.json</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">تم النسخ</div>
+
+<script>
+const LANGS = [
+  { code: "ar", label: "العربية", dir: "rtl" },
+  { code: "en", label: "English", dir: "ltr" },
+  { code: "ku", label: "کوردی (بادینی)", dir: "rtl" },
+  { code: "fa", label: "فارسی", dir: "rtl" },
+  { code: "de", label: "Deutsch", dir: "ltr" },
+  { code: "sv", label: "Svenska", dir: "ltr" },
+  { code: "ru", label: "Русский", dir: "ltr" },
+  { code: "fr", label: "Français", dir: "ltr" }
+];
+
+const I18N = {
+  ar: {
+    brand:"خطوات", navFeatures:"المميزات", navPreview:"معاينة", navInstall:"التثبيت", navReleases:"الإصدارات",
+    heroTitle:"خطواتك اليومية في طاعة الله",
+    heroSub:"تجربة هادئة بتصميم Liquid Glass OLED لمتابعة الصلوات الخمس والسنن الرواتب والأذكار والتسبيح بخصوصية مطلقة على جهازك فقط.",
+    heroSecondary:"استعراض المميزات", trustLine:"مجاني تماماً • بدون إعلانات • 100% محلي على جهازك",
+    dlBtn:"تحميل v{v} (APK)", copied:"تم نسخ بصمة SHA-256",
+    tabToday:"اليوم", tabStats:"الإحصاء", tabExcuse:"أيام عذرٍ وأجر", tabLangs:"8 لغات",
+    pToday:"اليوم", pRawatib:"السنن الرواتب", pDhuhr:"صلاة الظهر", pRemaining:"حان وقت الفريضة • متبقي 1:25",
+    pLog:"سجّل", pJamaah:"جماعة", pSolo:"منفردة", pLate:"متأخر", pStats:"الإحصاء", pStatsSub:"مسيرتك ودوامك",
+    pCompleted:"المكتملة", pSunan:"السنن", pHeatmap:"شبكة الاتساق (35 يوماً)",
+    pExcuseTitle:"أيام عذرٍ وأجر", pExcuseBody:"سلامٌ لقلبكِ في أيام تعبكِ.. تتابعكِ محفوظ، وأبواب الذكر والدعاء مفتوحة لكِ دائماً.",
+    pAzkar:"الأذكار اليومية", pAzkarSub:"سكينة وطمأنينة", pTasbih:"التسبيح", pTasbihSub:"عداد الذكر",
+    pLangTitle:"8 لغات كاملة", pSections:"الأقسام", pAzkarShort:"الأذكار", pSettings:"الإعدادات",
+    featTitle:"مميزات الإصدار v2.1", featSub:"مصمم بهدوء ودقة ليليق بعبادتك اليومية على شاشات OLED الحديثة.",
+    f1Title:"تصميم Liquid Glass OLED واقعي", f1Body:"طبقات Crystal / Frost / Surface متوازنة على خلفية OLED #000000 مع تطابق تام بين زجاج الشريط العائم وزر الإحصاء ووضع توفير البطارية.",
+    f2Title:"الصلوات الخمس والسنن الرواتب", f2Body:"تسجيل فوري للصلوات (جماعة / منفردة / متأخر) مع شريط متابعة السنن الرواتب اليومية.",
+    f3Title:"إحصاءات دقيقة و10 أوسمة متجهة", f3Body:"قوس التزام أسبوعي، شبكة اتساق لـ 35 يوماً، و10 أوسمة مرسومة برمجياً مع شارة تنبيه الإنجازات الجديدة.",
+    f4Title:"8 لغات كاملة بترجمة أصيلة", f4Body:"العربية، English، کوردی (بادینی)، فارسی، Deutsch، Svenska، Русский، وFrançais مع بقاء النصوص الدينية بالعربية.",
+    f5Title:"وضع «أيام عذرٍ وأجر» (للنساء فقط)", f5Body:"يحفظ صلواتكِ السابقة، يستثني أيام العذر دون كسر السلسلة، قلب متوهّج هادئ، ونافذة «أهلاً بعودتكِ» لاختيار صلوات اليوم.",
+    f6Title:"تحديثات إجبارية سلسة من الداخل", f6Body:"تحميل مباشر داخل التطبيق مع فحص أمني SHA-256 وتثبيت آمن دون فقدان أي بيانات.",
+    f7Title:"الأذكار اليومية والتسبيح", f7Body:"أذكار مرتبة وقارئ هادئ مع عداد تسبيح متواصل وحفظ تلقائي محلي.",
+    f8Title:"خصوصية مطلقة 100%", f8Body:"بدون حسابات، بدون خوادم، بدون إعلانات أو تتبع — جميع بياناتك محفوظة على جهازك فقط.",
+    relTitle:"سجل الإصدارات", relSub:"كل إصدار موقّع رقمياً ومرفق ببصمة SHA-256 للتحقق.",
+    instTitle:"كيف تثبت التطبيق؟", instSub:"ثلاث خطوات بسيطة لتثبيت خطوات على هاتف Android.",
+    s1Title:"حمّل ملف APK", s1Body:"اضغط زر تحميل v2.1 أعلى الصفحة لتنزيل النسخة الموقّعة الرسمية.",
+    s2Title:"اسمح بالتثبيت", s2Body:"افتح الملف وفعّل إذن «السماح بالتثبيت من هذا المصدر» مرة واحدة فقط.",
+    s3Title:"ابدأ بهدوء", s3Body:"افتح خطوات، اختر لغتك، وستصلك التحديثات المستقبلية تلقائياً من داخل التطبيق.",
+    footPriv:"البيانات محلية بالكامل", footRel:"الإصدارات"
+  },
+  en: {
+    brand:"Khotwat", navFeatures:"Features", navPreview:"Preview", navInstall:"Install", navReleases:"Releases",
+    heroTitle:"Your daily steps in worship",
+    heroSub:"A calm Liquid Glass OLED companion to track the five daily prayers, Sunnah Rawatib, adhkar, and tasbih — 100% private on your device.",
+    heroSecondary:"Explore features", trustLine:"Completely free • No ads • 100% local on your device",
+    dlBtn:"Download v{v} (APK)", copied:"SHA-256 copied",
+    tabToday:"Today", tabStats:"Stats", tabExcuse:"Rest & Reward", tabLangs:"8 Languages",
+    pToday:"Today", pRawatib:"Sunnah Rawatib", pDhuhr:"Dhuhr Prayer", pRemaining:"Prayer time • 1:25 left",
+    pLog:"Log", pJamaah:"Jama'ah", pSolo:"Solo", pLate:"Late", pStats:"Stats", pStatsSub:"Your consistency",
+    pCompleted:"Completed", pSunan:"Sunnah", pHeatmap:"Consistency (35 days)",
+    pExcuseTitle:"Days of Rest & Reward", pExcuseBody:"Peace be upon your heart during resting days. Your streak stays protected, and dhikr remains open always.",
+    pAzkar:"Daily Adhkar", pAzkarSub:"Calm & serenity", pTasbih:"Tasbih", pTasbihSub:"Dhikr counter",
+    pLangTitle:"8 Full Languages", pSections:"Sections", pAzkarShort:"Adhkar", pSettings:"Settings",
+    featTitle:"What's inside v2.1", featSub:"Crafted with calm precision for modern OLED screens.",
+    f1Title:"Realistic Liquid Glass OLED", f1Body:"Balanced Crystal / Frost / Surface tiers on true #000000 OLED with 1:1 dock/Stats glass parity and battery saver support.",
+    f2Title:"Five Daily Prayers & Rawatib", f2Body:"Instant logging (Jama'ah / Solo / Late) paired with a live Rawatib Sunnah progress bar.",
+    f3Title:"Accurate Stats & 10 Vector Badges", f3Body:"Weekly commitment arc, 35-day consistency heatmap, and 10 crisp vector badges with unseen notification indicator.",
+    f4Title:"8 Full Languages", f4Body:"Arabic, English, Kurdish (Badini), Persian, German, Swedish, Russian, and French — religious texts stay in Arabic.",
+    f5Title:"Days of Rest & Reward (Female-only)", f5Body:"Keeps logged prayers counted, excludes resting days without breaking your streak, glowing heart card, and Welcome Back picker.",
+    f6Title:"Seamless Verified In-App Updates", f6Body:"Direct in-app download with strict SHA-256 verification and safe install without losing any history.",
+    f7Title:"Daily Adhkar & Tasbih", f7Body:"Calm organized adhkar reader and persistent tasbih counter stored locally.",
+    f8Title:"100% Local Privacy", f8Body:"No accounts, no servers, no ads, no tracking — everything stays on your device.",
+    relTitle:"Release History", relSub:"Every release is digitally signed and paired with a SHA-256 checksum.",
+    instTitle:"How to install", instSub:"Three simple steps to install Khotwat on Android.",
+    s1Title:"Download APK", s1Body:"Tap Download v2.1 above to grab the official signed release.",
+    s2Title:"Allow install", s2Body:"Open the file and enable \"Allow from this source\" once.",
+    s3Title:"Begin calmly", s3Body:"Open Khotwat, pick your language, and future updates arrive inside the app.",
+    footPriv:"100% local data", footRel:"Releases"
+  },
+  ku: {
+    brand:"خطوات", navFeatures:"تایبەتمەندی", navPreview:"پێشدیتن", navInstall:"دامەزراندن", navReleases:"وەشان",
+    heroTitle:"پێنگاڤێن تە یێن ڕۆژانە د گوهداریا خودێ دا",
+    heroSub:"ئەزموونەکا ئارام ب دیزاینا Liquid Glass OLED بۆ دویڤچوونا نڤێژان و سوننەتێن ڕواتب و زیکر و تەسبیحان بتنێ ل سەر ئامێرێ تە.",
+    heroSecondary:"دیتنا تایبەتمەندیان", trustLine:"بێ بەرامبەر • بێ ڕێکلام • 100% ل سەر ئامێرێ تە",
+    dlBtn:"داگرتنا v{v} (APK)", copied:"کۆدێ SHA-256 هاتە کۆپیکرن",
+    tabToday:"ئەڤرۆ", tabStats:"ئامار", tabExcuse:"عوزر و خێر", tabLangs:"8 زمان",
+    pToday:"ئەڤرۆ", pRawatib:"سوننەتێن ڕواتب", pDhuhr:"نڤێژا نیڤرۆ", pRemaining:"دەمێ فەرزێ • 1:25 مای",
+    pLog:"تۆمار", pJamaah:"جەماعەت", pSolo:"ب تنێ", pLate:"گیرو", pStats:"ئامار", pStatsSub:"بەردەوامیا تە",
+    pCompleted:"تەمام", pSunan:"سوننەت", pHeatmap:"تۆڕا پابەندبوونێ (35 ڕۆژ)",
+    pExcuseTitle:"ڕۆژێن عوزر و خێرێ", pExcuseBody:"سلاڤ ل سەر دلێ تە د ڤان ڕۆژان دا.. زنجیرا تە پاراستیە و دەرگەهێن زیکری هەردەم ڤەکرینە.",
+    pAzkar:"زیکرێن ڕۆژانە", pAzkarSub:"ئارامی و ئۆخژنا دلی", pTasbih:"تەسبیح", pTasbihSub:"ژمارەرێ زیکری",
+    pLangTitle:"8 زمانێن تەمام", pSections:"بەش", pAzkarShort:"زیکر", pSettings:"ڕێکخستن",
+    featTitle:"تایبەتمەندیێن وەشانا v2.1", featSub:"ب ئارامی و هویربینی هاتیە دیزاینکرن بۆ شاشێن OLED.",
+    f1Title:"دیزاینا Liquid Glass OLED", f1Body:"تەبەقێن Crystal / Frost / Surface ل سەر #000000 OLED دگەل شێوازێ پاراستنا پاتریێ.",
+    f2Title:"نڤێژێن فەرز و سوننەتێن ڕواتب", f2Body:"تۆمارکرنا بلەز (ب جەماعەت / ب تنێ / گیرو) دگەل شریتێ سوننەتان.",
+    f3Title:"ئامار و 10 نیشانێن پابەندبوونێ", f3Body:"کەڤانێ پابەندبوونێ، تۆڕا 35 ڕۆژان و 10 نیشانێن ڤێکتەر.",
+    f4Title:"8 زمانێن تەمام", f4Body:"عەرەبی، ئینگلیزی، کوردی (بادینی)، فارسی، ئەلمانی، سویدی، ڕوسی و فەرەنسی.",
+    f5Title:"شێوازێ عوزر و خێرێ (بۆ ژنان)", f5Body:"نڤێژێن بەرێ دپارێزیت، زنجیرێ ناپچڕینیت، و نیشاندانا دلێ ڕۆن دگەل پەنجەرا ب خێر هاتیەڤە.",
+    f6Title:"نووکرنێن ئێمناه ژ ناڤ ئەپێ", f6Body:"داگرتنا ڕاستەوخۆ دگەل پشکنینا SHA-256 بێ ژدەستدانا چ داتایان.",
+    f7Title:"زیکر و تەسبیحێن ڕۆژانە", f7Body:"خواندنا ئارام یا زیکران دگەل ژمارەرێ تەسبیحێ.",
+    f8Title:"تایبەتمەندیا تەمام 100%", f8Body:"بێ هژمار، بێ سێرڤەر، بێ ڕێکلام — هەمی داتا بتنێ ل سەر ئامێرێ تە.",
+    relTitle:"مێژوویا وەشانان", relSub:"هەر وەشانەک ب کۆدێ SHA-256 هاتیە پشتڕاستکرن.",
+    instTitle:"چاوا دێ دامەزرینی؟", instSub:"سێ پێنگاڤێن سادە بۆ دامەزراندنێ.",
+    s1Title:"پەڕگەها APK دابگرە", s1Body:"ل سەر دوگمێ داگرتنا v2.1 بدە.",
+    s2Title:"مۆلەتا دامەزراندنێ بدە", s2Body:"ئێک جار ڕێکێ بدە ب دامەزراندنێ ژ ڤێ ژێدەرێ.",
+    s3Title:"ب ئارامی دەستپێبکە", s3Body:"زمانی هەلبژێرە و نووکرنێن داهاتی دێ ژ ناڤ ئەپێ گەهنە تە.",
+    footPriv:"داتا بتنێ ل سەر ئامێرێ تە", footRel:"وەشان"
+  },
+  fa: {
+    brand:"خطوات", navFeatures:"ویژگی‌ها", navPreview:"پیش‌نمایش", navInstall:"نصب", navReleases:"نسخه‌ها",
+    heroTitle:"گام‌های روزانه شما در طاعت خدا",
+    heroSub:"همراهی آرام با طراحی Liquid Glass OLED برای پیگیری نمازهای پنج‌گانه، سنن رواتب، اذکار و تسبیح — کاملاً محلی روی دستگاه شما.",
+    heroSecondary:"مشاهده ویژگی‌ها", trustLine:"کاملاً رایگان • بدون تبلیغات • 100% روی دستگاه شما",
+    dlBtn:"دانلود v{v} (APK)", copied:"کد SHA-256 کپی شد",
+    tabToday:"امروز", tabStats:"آمار", tabExcuse:"عذر و پاداش", tabLangs:"8 زبان",
+    pToday:"امروز", pRawatib:"سنن رواتب", pDhuhr:"نماز ظهر", pRemaining:"وقت فریضه • 1:25 مانده",
+    pLog:"ثبت", pJamaah:"جماعت", pSolo:"فرادا", pLate:"تأخیر", pStats:"آمار", pStatsSub:"تداوم شما",
+    pCompleted:"کامل", pSunan:"سنن", pHeatmap:"شبکه نظم (35 روز)",
+    pExcuseTitle:"روزهای عذر و پاداش", pExcuseBody:"آرامش بر دل تو در این روزها.. تداوم تو محفوظ است و درهای ذکر و دعا همیشه باز است.",
+    pAzkar:"اذکار روزانه", pAzkarSub:"آرامش و سکینه", pTasbih:"تسبیح", pTasbihSub:"شمارنده ذکر",
+    pLangTitle:"8 زبان کامل", pSections:"بخش‌ها", pAzkarShort:"اذکار", pSettings:"تنظیمات",
+    featTitle:"ویژگی‌های نسخه v2.1", featSub:"طراحی‌شده با آرامش و دقت برای نمایشگرهای OLED.",
+    f1Title:"طراحی Liquid Glass OLED", f1Body:"لایه‌های Crystal / Frost / Surface روی پس‌زمینه #000000 با حالت ذخیره باتری.",
+    f2Title:"نمازهای پنج‌گانه و سنن رواتب", f2Body:"ثبت سریع نمازها با نوار پیشرفت سنن روزانه.",
+    f3Title:"آمار دقیق و 10 نشان وکتور", f3Body:"قوس پایبندی هفتگی، شبکه 35 روزه و نشان‌های تعاملی.",
+    f4Title:"8 زبان کامل", f4Body:"عربی، انگلیسی، کردی (بادینی)، فارسی، آلمانی، سوئدی، روسی و فرانسوی.",
+    f5Title:"حالت روزهای عذر و پاداش", f5Body:"حفظ نمازهای قبلی، تداوم بدون شکستن و پنجره خوش‌آمدگویی.",
+    f6Title:"به‌روزرسانی امن درون‌برنامه‌ای", f6Body:"دریافت مستقیم با بررسی SHA-256 و بدون از دست دادن داده‌ها.",
+    f7Title:"اذکار روزانه و تسبیح", f7Body:"خواندن آرام اذکار و شمارنده تسبیح ماندگار.",
+    f8Title:"حریم خصوصی مطلق", f8Body:"بدون حساب کاربری، بدون سرور، بدون تبلیغات.",
+    relTitle:"تاریخچه نسخه‌ها", relSub:"هر نسخه دارای امضای دیجیتال و SHA-256 است.",
+    instTitle:"راهنمای نصب", instSub:"سه گام ساده برای نصب روی اندروید.",
+    s1Title:"دانلود APK", s1Body:"دکمه دانلود v2.1 را در بالای صفحه بزنید.",
+    s2Title:"مجوز نصب", s2Body:"یک‌بار گزینه نصب از این منبع را فعال کنید.",
+    s3Title:"شروع آرام", s3Body:"زبان خود را انتخاب کنید؛ نسخه‌های بعدی از داخل برنامه می‌رسند.",
+    footPriv:"داده‌ها کاملاً محلی", footRel:"نسخه‌ها"
+  },
+  de: {
+    brand:"Khotwat", navFeatures:"Funktionen", navPreview:"Vorschau", navInstall:"Installation", navReleases:"Releases",
+    heroTitle:"Deine täglichen Schritte im Glauben",
+    heroSub:"Ein ruhiger Liquid-Glass-OLED-Begleiter für die fünf Pflichtgebete, Rawatib-Sunnah, Adhkar und Tasbih — 100% lokal auf deinem Gerät.",
+    heroSecondary:"Funktionen ansehen", trustLine:"Komplett kostenlos • Werbefrei • 100% lokal",
+    dlBtn:"v{v} laden (APK)", copied:"SHA-256 kopiert",
+    tabToday:"Heute", tabStats:"Statistik", tabExcuse:"Ruhe & Lohn", tabLangs:"8 Sprachen",
+    pToday:"Heute", pRawatib:"Rawatib-Sunnah", pDhuhr:"Dhuhr-Gebet", pRemaining:"Gebetszeit • 1:25 offen",
+    pLog:"Eintragen", pJamaah:"Gruppe", pSolo:"Einzeln", pLate:"Spät", pStats:"Statistik", pStatsSub:"Deine Treue",
+    pCompleted:"Erfüllt", pSunan:"Sunnah", pHeatmap:"Beständigkeit (35 Tage)",
+    pExcuseTitle:"Tage der Ruhe & Belohnung", pExcuseBody:"Frieden in deinem Herzen. Deine Serie bleibt geschützt, Dhikr und Dua bleiben immer offen.",
+    pAzkar:"Tägliche Adhkar", pAzkarSub:"Ruhe & Frieden", pTasbih:"Tasbih", pTasbihSub:"Dhikr-Zähler",
+    pLangTitle:"8 volle Sprachen", pSections:"Bereiche", pAzkarShort:"Adhkar", pSettings:"Einstellungen",
+    featTitle:"Funktionen in v2.1", featSub:"Mit Ruhe und Präzision für moderne OLED-Displays gebaut.",
+    f1Title:"Echtes Liquid Glass OLED", f1Body:"Crystal / Frost / Surface auf #000000 OLED mit 1:1-Dock-Glas und Energiesparmodus.",
+    f2Title:"Pflichtgebete & Rawatib", f2Body:"Schnelles Eintragen (Gemeinschaft / Einzeln / Verspätet) mit Sunnah-Leiste.",
+    f3Title:"Statistik & 10 Vektor-Abzeichen", f3Body:"Wochenbogen, 35-Tage-Raster und 10 gestochen scharfe Abzeichen.",
+    f4Title:"8 vollständige Sprachen", f4Body:"Arabisch, Englisch, Kurdisch (Badini), Persisch, Deutsch, Schwedisch, Russisch und Französisch.",
+    f5Title:"Gebetspause (für Frauen)", f5Body:"Bewahrt erledigte Gebete, schützt deine Serie und bietet einen ruhigen Neustart.",
+    f6Title:"Sichere In-App-Updates", f6Body:"Direkter Download mit SHA-256-Prüfung ohne Datenverlust.",
+    f7Title:"Adhkar & Tasbih", f7Body:"Ruhiger Leser und dauerhafter Zähler, komplett offline.",
+    f8Title:"100% lokale Privatsphäre", f8Body:"Kein Konto, keine Server, keine Werbung, kein Tracking.",
+    relTitle:"Versionsverlauf", relSub:"Jedes Release ist signiert und per SHA-256 prüfbar.",
+    instTitle:"Installation", instSub:"Drei einfache Schritte für Android.",
+    s1Title:"APK laden", s1Body:"Tippe oben auf v2.1 laden.",
+    s2Title:"Quelle erlauben", s2Body:"Aktiviere einmalig die Installation aus dieser Quelle.",
+    s3Title:"Ruhig starten", s3Body:"Wähle deine Sprache — künftige Updates kommen direkt in der App.",
+    footPriv:"100% lokale Daten", footRel:"Releases"
+  },
+  sv: {
+    brand:"Khotwat", navFeatures:"Funktioner", navPreview:"Förhandsvisa", navInstall:"Installera", navReleases:"Versioner",
+    heroTitle:"Dina dagliga steg i tron",
+    heroSub:"En lugn Liquid Glass OLED-app för de fem bönerna, Rawatib-sunnah, adhkar och tasbih — 100% lokalt på din enhet.",
+    heroSecondary:"Utforska funktioner", trustLine:"Helt gratis • Reklamfri • 100% lokal",
+    dlBtn:"Ladda ner v{v} (APK)", copied:"SHA-256 kopierad",
+    tabToday:"Idag", tabStats:"Statistik", tabExcuse:"Vila & belöning", tabLangs:"8 språk",
+    pToday:"Idag", pRawatib:"Rawatib-sunnah", pDhuhr:"Dhuhr-bön", pRemaining:"Bönetid • 1:25 kvar",
+    pLog:"Logga", pJamaah:"Grupp", pSolo:"Enskilt", pLate:"Sent", pStats:"Statistik", pStatsSub:"Din uthållighet",
+    pCompleted:"Klara", pSunan:"Sunnah", pHeatmap:"Mönster (35 dagar)",
+    pExcuseTitle:"Dagar av vila & belöning", pExcuseBody:"Frid över ditt hjärta. Din svit är skyddad och dhikr står alltid öppen.",
+    pAzkar:"Dagliga adhkar", pAzkarSub:"Lugn och ro", pTasbih:"Tasbih", pTasbihSub:"Dhikr-räknare",
+    pLangTitle:"8 hela språk", pSections:"Avdelningar", pAzkarShort:"Adhkar", pSettings:"Inställningar",
+    featTitle:"Funktioner i v2.1", featSub:"Skapad med lugn och precision för moderna OLED-skärmar.",
+    f1Title:"Liquid Glass OLED", f1Body:"Crystal / Frost / Surface på äkta #000000 OLED med batterisparläge.",
+    f2Title:"De fem bönerna & Rawatib", f2Body:"Snabb loggning med levande sunnah-stapel.",
+    f3Title:"Statistik & 10 märken", f3Body:"Veckobåge, 35-dagarsnät och 10 vektormärken.",
+    f4Title:"8 kompletta språk", f4Body:"Arabiska, engelska, kurdiska (badini), persiska, tyska, svenska, ryska och franska.",
+    f5Title:"Bönepaus (för kvinnor)", f5Body:"Behåller loggade böner och skyddar din svit.",
+    f6Title:"Säkra app-uppdateringar", f6Body:"Direkt nedladdning med SHA-256-kontroll.",
+    f7Title:"Adhkar & Tasbih", f7Body:"Lugn läsare och lokal räknare.",
+    f8Title:"100% lokal integritet", f8Body:"Inget konto, inga servrar, ingen reklam.",
+    relTitle:"Versionshistorik", relSub:"Varje version är signerad med SHA-256.",
+    instTitle:"Hur du installerar", instSub:"Tre enkla steg på Android.",
+    s1Title:"Ladda ner APK", s1Body:"Tryck på Ladda ner v2.1 ovan.",
+    s2Title:"Tillåt installation", s2Body:"Aktivera källan en gång.",
+    s3Title:"Börja lugnt", s3Body:"Välj språk — framtida uppdateringar kommer direkt i appen.",
+    footPriv:"100% lokal data", footRel:"Versioner"
+  },
+  ru: {
+    brand:"Khotwat", navFeatures:"Возможности", navPreview:"Предпросмотр", navInstall:"Установка", navReleases:"Релизы",
+    heroTitle:"Твои ежедневные шаги к благому",
+    heroSub:"Спокойный спутник Liquid Glass OLED для учёта пяти намазов, сунны-раватиб, азкаров и тасбиха — 100% локально на твоём устройстве.",
+    heroSecondary:"Обзор функций", trustLine:"Полностью бесплатно • Без рекламы • 100% локально",
+    dlBtn:"Скачать v{v} (APK)", copied:"SHA-256 скопирован",
+    tabToday:"Сегодня", tabStats:"Статистика", tabExcuse:"Покой и награда", tabLangs:"8 языков",
+    pToday:"Сегодня", pRawatib:"Сунна-раватиб", pDhuhr:"Намаз Зухр", pRemaining:"Время намаза • 1:25",
+    pLog:"Отметить", pJamaah:"Джамаат", pSolo:"Один", pLate:"Позже", pStats:"Статистика", pStatsSub:"Твоё постоянство",
+    pCompleted:"Выполнено", pSunan:"Сунна", pHeatmap:"Сетка (35 дней)",
+    pExcuseTitle:"Дни покоя и награды", pExcuseBody:"Мир твоему сердцу. Твоя серия сохранена, а двери зикра и дуа всегда открыты.",
+    pAzkar:"Ежедневные азкары", pAzkarSub:"Спокойствие и мир", pTasbih:"Тасбих", pTasbihSub:"Счётчик зикра",
+    pLangTitle:"8 полных языков", pSections:"Разделы", pAzkarShort:"Азкары", pSettings:"Настройки",
+    featTitle:"Возможности v2.1", featSub:"Создано спокойно и точно для современных OLED-экранов.",
+    f1Title:"Живой Liquid Glass OLED", f1Body:"Слои Crystal / Frost / Surface на чистом #000000 OLED с экономией заряда.",
+    f2Title:"Пять намазов и раватиб", f2Body:"Быстрая отметка и полоса выполнения сунны.",
+    f3Title:"Статистика и 10 знаков", f3Body:"Дуга недели, сетка за 35 дней и 10 векторных знаков.",
+    f4Title:"8 полных языков", f4Body:"Арабский, английский, курдский (бадини), персидский, немецкий, шведский, русский и французский.",
+    f5Title:"Режим узр (для женщин)", f5Body:"Сохраняет отмеченные намазы и бережёт серию.",
+    f6Title:"Обновления внутри приложения", f6Body:"Прямая загрузка с проверкой SHA-256 без потери данных.",
+    f7Title:"Азкары и тасбих", f7Body:"Спокойное чтение и надёжный счётчик.",
+    f8Title:"100% приватность", f8Body:"Без аккаунтов, серверов, рекламы и слежки.",
+    relTitle:"История версий", relSub:"Каждый релиз подписан и снабжён SHA-256.",
+    instTitle:"Как установить", instSub:"Три простых шага для Android.",
+    s1Title:"Скачай APK", s1Body:"Нажми «Скачать v2.1» выше.",
+    s2Title:"Разреши установку", s2Body:"Включи разрешение из этого источника один раз.",
+    s3Title:"Начни спокойно", s3Body:"Выбери язык — обновления будут приходить прямо в приложении.",
+    footPriv:"Данные только на устройстве", footRel:"Релизы"
+  },
+  fr: {
+    brand:"Khotwat", navFeatures:"Fonctions", navPreview:"Aperçu", navInstall:"Installation", navReleases:"Versions",
+    heroTitle:"Tes pas quotidiens dans la foi",
+    heroSub:"Un compagnon apaisant en Liquid Glass OLED pour suivre les cinq prières, les Rawatib, les adhkar et le tasbih — 100\u00A0% local.",
+    heroSecondary:"Découvrir les fonctions", trustLine:"Entièrement gratuit • Sans pub • 100\u00A0% local",
+    dlBtn:"Télécharger v{v} (APK)", copied:"SHA-256 copié",
+    tabToday:"Aujourd'hui", tabStats:"Stats", tabExcuse:"Repos & récompense", tabLangs:"8 langues",
+    pToday:"Aujourd'hui", pRawatib:"Sunnah Rawatib", pDhuhr:"Prière de Dhuhr", pRemaining:"Heure • 1:25 restant",
+    pLog:"Noter", pJamaah:"Groupe", pSolo:"Seul", pLate:"Retard", pStats:"Stats", pStatsSub:"Ta constance",
+    pCompleted:"Accomplies", pSunan:"Sunnah", pHeatmap:"Grille (35 jours)",
+    pExcuseTitle:"Jours de repos et de récompense", pExcuseBody:"Paix sur ton cœur. Ta série reste préservée et le dhikr te demeure toujours ouvert.",
+    pAzkar:"Adhkar quotidiens", pAzkarSub:"Sérénité", pTasbih:"Tasbih", pTasbihSub:"Compteur",
+    pLangTitle:"8 langues complètes", pSections:"Sections", pAzkarShort:"Adhkar", pSettings:"Paramètres",
+    featTitle:"Nouveautés de la v2.1", featSub:"Conçu avec calme et précision pour les écrans OLED.",
+    f1Title:"Liquid Glass OLED réaliste", f1Body:"Niveaux Crystal / Frost / Surface sur vrai #000000 OLED avec mode économie.",
+    f2Title:"Cinq prières & Rawatib", f2Body:"Ajout rapide et barre de suivi des sunnah.",
+    f3Title:"Statistiques & 10 médailles", f3Body:"Arc hebdomadaire, grille de 35 jours et 10 médailles vectorielles.",
+    f4Title:"8 langues complètes", f4Body:"Arabe, anglais, kurde (badini), persan, allemand, suédois, russe et français.",
+    f5Title:"Période d'exemption (femmes)", f5Body:"Conserve les prières notées et protège ta série.",
+    f6Title:"Mises à jour intégrées", f6Body:"Téléchargement direct avec contrôle SHA-256.",
+    f7Title:"Adhkar & Tasbih", f7Body:"Lecteur serein et compteur local persistant.",
+    f8Title:"Confidentialité totale", f8Body:"Sans compte, sans serveur, sans publicité.",
+    relTitle:"Historique des versions", relSub:"Chaque version est signée et vérifiable par SHA-256.",
+    instTitle:"Installation", instSub:"Trois étapes simples sur Android.",
+    s1Title:"Télécharge l'APK", s1Body:"Appuie sur Télécharger v2.1 ci-dessus.",
+    s2Title:"Autorise la source", s2Body:"Active l'autorisation une seule fois.",
+    s3Title:"Commence sereinement", s3Body:"Choisis ta langue — les futures mises à jour arrivent dans l'app.",
+    footPriv:"Données 100\u00A0% locales", footRel:"Versions"
+  }
+};
+
+let currentLang = localStorage.getItem("khotwat_lang") || "ar";
+if (!I18N[currentLang]) currentLang = "ar";
+let manifest = {
+  latestVersion: "2.1",
+  apkUrl: "https://github.com/spoonix-dev/khotwat-releases/releases/download/v2.1/khotwat-v2.1.apk",
+  sha256: "360580b19cd33fdb117a1c671b9c9ed49d2312e0a490fcbaebc8d1e79109dca2",
+  sizeBytes: 66437902,
+  releasedAt: "2026-12-30",
+  highlights: [{
+    version: "2.1",
+    date: "2026-12-30",
+    notes: {
+      ar: "الإصدار الرسمي v2.1: تصميم Liquid Glass OLED، تطابق زجاج الشريط وزر الإحصاء، 10 أوسمة، وضع «أيام عذرٍ وأجر» بالقلب المتوهج، 8 لغات كاملة، ونظام التحديث الإلزامي الموثق بـ SHA-256.",
+      en: "Official v2.1 release: Liquid Glass OLED design, 1:1 dock/Stats glass parity, 10 vector badges, animated Days of Rest & Reward screen, 8 full languages, and SHA-256 verified mandatory in-app updates."
+    }
+  }]
+};
+
+function fmtMb(bytes) {
+  if (!bytes) return "";
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+
+function applyLang(code) {
+  currentLang = code;
+  localStorage.setItem("khotwat_lang", code);
+  const meta = LANGS.find(l => l.code === code) || LANGS[0];
+  document.documentElement.lang = code;
+  document.documentElement.dir = meta.dir;
+  document.getElementById("langLabel").textContent = meta.label;
+  const dict = I18N[code] || I18N.en;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  const dlLabel = dict.dlBtn.replace("{v}", manifest.latestVersion);
+  document.getElementById("heroDownloadLabel").textContent = dlLabel;
+  document.getElementById("heroDownloadBtn").href = manifest.apkUrl;
+  const mb = fmtMb(manifest.sizeBytes);
+  document.getElementById("liveBadge").innerHTML = `v${manifest.latestVersion} • Android APK${mb ? ` • <span class="tabular">${mb}</span>` : ""}`;
+  const hex = manifest.sha256 || "PENDING";
+  document.getElementById("shaShort").textContent = hex.length > 16 ? hex.slice(0, 8) + "…" + hex.slice(-6) : hex;
+  renderLangMenu();
+  renderTimeline();
+}
+
+function renderLangMenu() {
+  const menu = document.getElementById("langMenu");
+  menu.innerHTML = LANGS.map(l => `
+    <button type="button" class="lang-opt ${l.code === currentLang ? "active" : ""}" data-code="${l.code}">
+      <span>${l.label}</span>
+      <span>${l.dir.toUpperCase()}</span>
+    </button>
+  `).join("");
+  menu.querySelectorAll(".lang-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyLang(btn.dataset.code);
+      menu.classList.remove("open");
+    });
+  });
+}
+
+function renderTimeline() {
+  const host = document.getElementById("timeline");
+  const list = manifest.highlights || [];
+  const dict = I18N[currentLang] || I18N.en;
+  const mb = fmtMb(manifest.sizeBytes);
+  host.innerHTML = list.map(item => {
+    const note = (item.notes && (item.notes[currentLang] || item.notes.en || item.notes.ar)) || "";
+    return `
+      <div class="glass tcard reveal in">
+        <div class="t-top">
+          <div class="t-ver tabular">v${item.version}</div>
+          <div class="t-date tabular">${item.date || ""}${mb ? ` • ${mb}` : ""}</div>
+        </div>
+        <p class="t-notes">${note}</p>
+        <a class="btn-secondary" href="${manifest.apkUrl}">${dict.dlBtn.replace("{v}", item.version)}</a>
+      </div>
+    `;
+  }).join("");
+}
+
+// Language menu toggle
+const langBtn = document.getElementById("langBtn");
+const langMenu = document.getElementById("langMenu");
+langBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  langMenu.classList.toggle("open");
+});
+document.addEventListener("click", () => langMenu.classList.remove("open"));
+
+// Preview tabs
+document.querySelectorAll(".ptab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll(".ptab").forEach(b => b.classList.toggle("active", b === btn));
+    document.getElementById("phoneScreen").dataset.view = tab;
+    document.querySelectorAll(".pview").forEach(p => p.classList.toggle("active", p.dataset.panel === tab));
+  });
+});
+
+// Cursor spotlight on glass cards
+document.querySelectorAll(".glass").forEach(card => {
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  });
+});
+
+// SHA-256 copy toast
+document.getElementById("shaBtn").addEventListener("click", async () => {
+  const dict = I18N[currentLang] || I18N.en;
+  try { await navigator.clipboard.writeText(manifest.sha256 || ""); } catch (_) {}
+  const t = document.getElementById("toast");
+  t.textContent = dict.copied;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2000);
+});
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("in"); });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Hydrate live version.json
+applyLang(currentLang);
+fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" })
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (!data || !data.latestVersion) return;
+    manifest = { ...manifest, ...data };
+    applyLang(currentLang);
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "latestVersion": "2.1",
+  "latestSemver": "2.1.0",
+  "latestBuild": 21,
+  "minSupportedBuild": 21,
+  "forceUpdate": true,
+  "apkUrl": "https://github.com/spoonix-dev/khotwat-releases/releases/download/v2.1/khotwat-v2.1.apk",
+  "releasePageUrl": "https://spoonix-dev.github.io/khotwat-releases/",
+  "sha256": "360580b19cd33fdb117a1c671b9c9ed49d2312e0a490fcbaebc8d1e79109dca2",
+  "sizeBytes": 66437902,
+  "releasedAt": "2026-12-30",
+  "notes": {
+    "ar": "الإصدار الرسمي v2.1: تصميم Liquid Glass OLED، تطابق زجاج الشريط وزر الإحصاء، 10 أوسمة، وضع «أيام عذرٍ وأجر» بالقلب المتوهج، 8 لغات كاملة، ونظام التحديث الإلزامي الموثّق بـ SHA-256.",
+    "en": "Official v2.1 release: Liquid Glass OLED design, 1:1 dock/Stats glass parity, 10 vector badges, animated Days of Rest & Reward screen, 8 full languages, and SHA-256 verified mandatory in-app updates.",
+    "ku": "وەشانا فەرمی v2.1: دیزاینا Liquid Glass OLED، وەکهەڤیا شوشێ یا شریت و دوگمێ ئامارێ، 10 نیشان، شێوازێ «ڕۆژێن عوزر و خێرێ» ب دلێ ڕۆن، 8 زمانێن تەمام، و نووکرنا پێدڤی ب پشتڕاستکرنا SHA-256.",
+    "fa": "نسخه رسمی v2.1: طراحی Liquid Glass OLED، همسانی شیشه نوار پایین و دکمه آمار، 10 نشان، صفحه «روزهای عذر و پاداش» با قلب درخشان، 8 زبان کامل، و به‌روزرسانی ضروری با بررسی SHA-256.",
+    "de": "Offizielles Release v2.1: Liquid Glass OLED, 1:1 Dock-/Statistik-Glas, 10 Vektor-Abzeichen, animierte Gebetspause, 8 volle Sprachen und SHA-256-geprüfte In-App-Updates.",
+    "sv": "Officiell version v2.1: Liquid Glass OLED, 1:1 glas för docka/Statistik, 10 vektormärken, animerad bönepaus, 8 fulla språk och SHA-256-verifierade uppdateringar i appen.",
+    "ru": "Официальный релиз v2.1: Liquid Glass OLED, идентичное стекло панели и кнопки статистики, 10 знаков, анимированный режим «Дни покоя и награды», 8 языков и обновления с проверкой SHA-256.",
+    "fr": "Version officielle v2.1 : Liquid Glass OLED, verre identique dock/Stats, 10 médailles vectorielles, écran animé « Jours de repos et de récompense », 8 langues et mises à jour vérifiées SHA-256."
+  },
+  "highlights": [
+    {
+      "version": "2.1",
+      "date": "2026-12-30",
+      "notes": {
+        "ar": "الإصدار الرسمي v2.1: تصميم Liquid Glass OLED، تطابق زجاج الشريط وزر الإحصاء، 10 أوسمة، وضع «أيام عذرٍ وأجر» بالقلب المتوهج، 8 لغات كاملة، ونظام التحديث الإلزامي الموثّق بـ SHA-256.",
+        "en": "Official v2.1 release: Liquid Glass OLED design, 1:1 dock/Stats glass parity, 10 vector badges, animated Days of Rest & Reward screen, 8 full languages, and SHA-256 verified mandatory in-app updates.",
+        "ku": "وەشانا فەرمی v2.1: دیزاینا Liquid Glass OLED، وەکهەڤیا شوشێ یا شریت و دوگمێ ئامارێ، 10 نیشان، شێوازێ «ڕۆژێن عوزر و خێرێ» ب دلێ ڕۆن، 8 زمانێن تەمام، و نووکرنا پێدڤی ب پشتڕاستکرنا SHA-256.",
+        "fa": "نسخه رسمی v2.1: طراحی Liquid Glass OLED، همسانی شیشه نوار پایین و دکمه آمار، 10 نشان، صفحه «روزهای عذر و پاداش» با قلب درخشان، 8 زبان کامل، و به‌روزرسانی ضروری با بررسی SHA-256.",
+        "de": "Offizielles Release v2.1: Liquid Glass OLED, 1:1 Dock-/Statistik-Glas, 10 Vektor-Abzeichen, animierte Gebetspause, 8 volle Sprachen und SHA-256-geprüfte In-App-Updates.",
+        "sv": "Officiell version v2.1: Liquid Glass OLED, 1:1 glas för docka/Statistik, 10 vektormärken, animerad bönepaus, 8 fulla språk och SHA-256-verifierade uppdateringar i appen.",
+        "ru": "Официальный релиз v2.1: Liquid Glass OLED, идентичное стекло панели и кнопки статистики, 10 знаков, анимированный режим «Дни покоя и награды», 8 языков и обновления с проверкой SHA-256.",
+        "fr": "Version officielle v2.1 : Liquid Glass OLED, verre identique dock/Stats, 10 médailles vectorielles, écran animé « Jours de repos et de récompense », 8 langues et mises à jour vérifiées SHA-256."
+      }
+    }
+  ]
+}
