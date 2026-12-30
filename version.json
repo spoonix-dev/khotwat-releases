@@ -1,45 +1,45 @@
 {
-  "latestVersion": "2.2.0",
-  "latestSemver": "2.2.0",
-  "latestBuild": 22,
+  "latestVersion": "2.3.0",
+  "latestSemver": "2.3.0",
+  "latestBuild": 23,
   "minSupportedBuild": 22,
   "forceUpdate": true,
-  "apkUrl": "https://github.com/spoonix-dev/khotwat-releases/releases/download/v2.2.0/khotwat-v2.2.0.apk",
+  "apkUrl": "https://github.com/spoonix-dev/khotwat-releases/releases/download/v2.3.0/khotwat-v2.3.0.apk",
   "releasePageUrl": "https://spoonix-dev.github.io/khotwat-releases/",
-  "sha256": "3d43442fd1bd2c8bc53d18458bad8c42feeb0a73ac08db8357bd91faf328b462",
-  "sizeBytes": 67005222,
+  "sha256": "33fd10be8aca01e0e975325b49c5c0d494f1d8c35c6db2788add30f50d7e4096",
+  "sizeBytes": 65627457,
   "releasedAt": "2026-12-30",
   "notes": {
-    "ar": "تحديث إلزامي — الإصدارات الأقدم لم تعد مدعومة. يرجى التحديث إلى v2.2.0: التقويم الهجري الكامل مع مزامنة أم القرى (UAQ) كل 15 يوماً، الأقسام بالزجاج الكريستالي، خلفية الريش الديناميكية (42 ثانية)، قلب «أيام عذرٍ وأجر» الهندسي دون أي قفز عمودي مع حفظ تسلسل الرسائل، إصلاح حفظ التسبيح، توحيد زجاج زر الإحصائيات وإصلاح تشوّه الأيقونة، وشاشة «عن التطبيق» الجديدة.",
-    "en": "Required update — older versions are no longer supported. Please update to v2.2.0: full Hijri Calendar with automatic 15-day Umm al-Qura (UAQ) sync, crystal-glass Sections overhaul, smoother 42s dynamic feather ribbons, geometric Excuse heart with zero-jump fixed message layout & persisted cycle, Tasbih persistence fix, shared bottom-dock Stats glass & icon glitch fix, and redesigned About screen.",
-    "ku": "نووکرنا پێدڤی — وەشانێن کەڤن ئێدی ناهێنە پشتگیریکرن. هیڤیە نوو بکە بۆ v2.2.0: ڕۆژژمێرا کۆچی یا تەمام دگەل هاوکاتکرنا أم القرى (UAQ) هەر 15 ڕۆژان، بەشێن شووشەیا کریستالی، پاشبنەمایێ پەڕێن داینامیک (42 چرکە)، دلێ ئەندازەیی یێ «ڕۆژێن عوزر و خێرێ» بێ بازدان، چاککرنا تەسبیحێ، وەکهەڤیا شوشێ یا دوگمێ ئامارێ، و شاشەیا نوو یا دەربارەی ئەپێ.",
-    "fa": "به‌روزرسانی ضروری — نسخه‌های قدیمی‌تر دیگر پشتیبانی نمی‌شوند. لطفاً به v2.2.0 به‌روزرسانی کنید: تقویم کامل هجری با همگام‌سازی 15 روزه ام‌القرى (UAQ)، بخش‌های شیشه کریستالی، نوارهای پر پویا (42 ثانیه)، قلب هندسی «روزهای عذر و پاداش» بدون پرش عمودی و با ذخیره توالی پیام‌ها، اصلاح ذخیره تسبیح، همسانی شیشه دکمه آمار و طراحی جدید درباره برنامه.",
-    "de": "Pflichtupdate — ältere Versionen werden nicht mehr unterstützt. Bitte auf v2.2.0 aktualisieren: vollständiger Hidschri-Kalender mit 15-Tage-UAQ-Sync, Kristallglas-Bereiche, flüssigere 42s-Federbänder, geometrisches Herz ohne Sprung mit gespeichertem Zyklus, Tasbih-Speicherfix, einheitliches Statistik-Dock-Glas & Icon-Fix sowie neuer Über-Bildschirm.",
-    "sv": "Obligatorisk uppdatering — äldre versioner stöds inte längre. Uppdatera till v2.2.0: full Hijri-kalender med 15-dagars UAQ-synk, kristallglasade avdelningar, mjukare 42s-fjäderband, geometriskt hjärta utan hopp med sparad cykel, Tasbih-sparfix, enhetligt Statistik-glas & ikonfix samt omdesignad Om-skärm.",
-    "ru": "Обязательное обновление — старые версии больше не поддерживаются. Обновитесь до v2.2.0: полный календарь Хиджры с 15-дневной синхронизацией UAQ, кристальное стекло разделов, плавные 42-секундные ленты, геометрическое сердце без скачков с сохранением цикла, исправление сохранения тасбиха, единое стекло кнопки статистики и новый экран «О приложении».",
-    "fr": "Mise à jour requise — les anciennes versions ne sont plus prises en charge. Passez à v2.2.0 : calendrier hégirien complet avec synchro UAQ 15 jours, Sections en verre cristal, rubans plume fluides (42 s), cœur géométrique sans saut avec cycle mémorisé, correctif tasbih, verre unifié du bouton Stats et nouvel écran À propos."
+    "ar": "إضافات وتحسينات جديدة في قسم الأذكار.",
+    "en": "New additions and updates in the Adhkar section.",
+    "ku": "زێدەکرن و باشترکرنێن نوو د بەشێ زیکران دا.",
+    "fa": "افزودنی‌ها و بهبودهای جدید در بخش اذکار.",
+    "de": "Neue Ergänzungen und Verbesserungen im Adhkar-Bereich.",
+    "sv": "Nya tillägg och förbättringar i Adhkar-avdelningen.",
+    "ru": "Новые дополнения и улучшения в разделе азкаров.",
+    "fr": "Nouveaux ajouts et améliorations dans la section Adhkar."
   },
   "highlights": [
+    {
+      "version": "2.3.0",
+      "date": "2026-12-30",
+      "notes": {
+        "ar": "إضافات وتحسينات جديدة في قسم الأذكار.",
+        "en": "New additions and updates in the Adhkar section.",
+        "ku": "زێدەکرن و باشترکرنێن نوو د بەشێ زیکران دا.",
+        "fa": "افزودنی‌ها و بهبودهای جدید در بخش اذکار.",
+        "de": "Neue Ergänzungen und Verbesserungen im Adhkar-Bereich.",
+        "sv": "Nya tillägg och förbättringar i Adhkar-avdelningen.",
+        "ru": "Новые дополнения и улучшения в разделе азкаров.",
+        "fr": "Nouveaux ajouts et améliorations dans la section Adhkar."
+      }
+    },
     {
       "version": "2.2.0",
       "date": "2026-12-30",
       "notes": {
-        "ar": "الإصدار الرسمي v2.2.0 (Build 22): التقويم الهجري ومزامنة أم القرى (UAQ) كل 15 يوماً، الأقسام بالزجاج الكريستالي، خلفية الريش 42 ثانية، قلب «أيام عذرٍ وأجر» الهندسي دون قفز عمودي مع حفظ التسلسل، إصلاح التسبيح، إصلاح زجاج وأيقونة زر الإحصائيات، وشاشة «عن التطبيق» الجديدة.",
-        "en": "Official v2.2.0 (Build 22): Full Hijri Calendar & 15-day UAQ sync, crystal-glass Sections, 42s dynamic feather ribbons, geometric Excuse heart with zero-jump message slot & persisted cycle, Tasbih persistence fix, bottom Stats glass & glitch fix, and redesigned About screen.",
-        "ku": "وەشانا فەرمی v2.2.0 (Build 22): ڕۆژژمێرا کۆچی و هاوکاتکرنا UAQ، بەشێن کریستالی، پەڕێن داینامیک 42 چرکە، دلێ ئەندازەیی یێ بێ بازدان، چاککرنا تەسبیحێ، چاککرنا دوگمێ ئامارێ و شاشەیا دەربارەی.",
-        "fa": "نسخه رسمی v2.2.0 (Build 22): تقویم کامل هجری و همگام‌سازی UAQ، بخش‌های کریستالی، نوارهای پر 42 ثانیه، قلب هندسی بدون پرش، اصلاح تسبیح، رفع مشکل دکمه آمار و صفحه درباره جدید.",
-        "de": "Offizielles Release v2.2.0 (Build 22): Hidschri-Kalender & 15-Tage-UAQ-Sync, Kristallglas-Bereiche, 42s-Federbänder, geometrisches Herz ohne Sprung, Tasbih-Fix, Statistik-Button-Fix und neuer Über-Bildschirm.",
-        "sv": "Officiell version v2.2.0 (Build 22): Hijri-kalender & 15-dagars UAQ-synk, kristallglasade avdelningar, 42s-fjäderband, geometriskt hjärta utan hopp, Tasbih-fix, Statistik-knappfix och ny Om-skärm.",
-        "ru": "Официальный релиз v2.2.0 (Build 22): календарь Хиджры и синхронизация UAQ, кристальные разделы, ленты 42с, геометрическое сердце без скачков, исправление тасбиха, фикс кнопки статистики и новый экран «О приложении».",
-        "fr": "Version officielle v2.2.0 (Build 22) : calendrier hégirien & synchro UAQ, Sections cristal, rubans 42 s, cœur géométrique sans saut, correctif tasbih, correctif bouton Stats et nouvel écran À propos."
-      }
-    },
-    {
-      "version": "2.1",
-      "date": "2026-12-30",
-      "notes": {
-        "ar": "الإصدار v2.1 (متوقف — يرجى التحديث إلى v2.2.0): تصميم Liquid Glass OLED، تطابق زجاج الشريط وزر الإحصاء، 10 أوسمة، وضع «أيام عذرٍ وأجر»، 8 لغات كاملة، ونظام التحديث الإلزامي.",
-        "en": "Release v2.1 (retired — please update to v2.2.0): Liquid Glass OLED design, 1:1 dock/Stats glass parity, 10 vector badges, Days of Rest & Reward screen, 8 languages, and mandatory in-app updates."
+        "ar": "تحديثات وتحسينات عامة في التطبيق.",
+        "en": "General updates and improvements."
       }
     }
   ]
